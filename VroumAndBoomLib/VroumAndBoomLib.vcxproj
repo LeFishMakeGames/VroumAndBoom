@@ -259,6 +259,12 @@
     <ClInclude Include="GameState\State\Play\Playing.h" />
     <ClInclude Include="MapManager\MapManager.h" />
     <ClInclude Include="Hud.h" />
+    <ClInclude Include="physic\collision\colisionLState.h" />
+    <ClInclude Include="physic\collision\CollisionEvent.h" />
+    <ClInclude Include="physic\collision\CollisionEventDispatch.h" />
+    <ClInclude Include="physic\collision\CollisionListener.h" />
+    <ClInclude Include="physic\GPhysic.h" />
+    <ClInclude Include="physic\register\Register.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CameraManager.cpp" />
@@ -299,6 +305,12 @@
       <ExternalWarningLevel>Level3</ExternalWarningLevel>
     </ClCompile>
     <ClCompile Include="Hud.cpp" />
+    <ClCompile Include="physic\collision\colisionLState.cpp" />
+    <ClCompile Include="physic\collision\CollisionEvent.cpp" />
+    <ClCompile Include="physic\collision\CollisionEventDispatch.cpp" />
+    <ClCompile Include="physic\collision\CollisionListener.cpp" />
+    <ClCompile Include="physic\GPhysic.cpp" />
+    <ClCompile Include="physic\register\Register.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Cyclone_Library\Cyclone_Library.vcxproj">
