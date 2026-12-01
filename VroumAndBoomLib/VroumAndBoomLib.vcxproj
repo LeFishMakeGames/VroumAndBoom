@@ -259,11 +259,8 @@
     <ClInclude Include="GameState\State\Play\Playing.h" />
     <ClInclude Include="MapManager\MapManager.h" />
     <ClInclude Include="Hud.h" />
+    <ClInclude Include="physic\PhysicWorld.h" />
     <ClInclude Include="Window.h" />
-    <ClInclude Include="physic\collision\colisionLState.h" />
-    <ClInclude Include="physic\collision\CollisionEvent.h" />
-    <ClInclude Include="physic\collision\CollisionEventDispatch.h" />
-    <ClInclude Include="physic\collision\CollisionListener.h" />
     <ClInclude Include="physic\GPhysic.h" />
     <ClInclude Include="physic\register\Register.h" />
   </ItemGroup>
@@ -306,11 +303,8 @@
       <ExternalWarningLevel>Level3</ExternalWarningLevel>
     </ClCompile>
     <ClCompile Include="Hud.cpp" />
+    <ClCompile Include="physic\PhysicWorld.cpp" />
     <ClCompile Include="Window.cpp" />
-    <ClCompile Include="physic\collision\colisionLState.cpp" />
-    <ClCompile Include="physic\collision\CollisionEvent.cpp" />
-    <ClCompile Include="physic\collision\CollisionEventDispatch.cpp" />
-    <ClCompile Include="physic\collision\CollisionListener.cpp" />
     <ClCompile Include="physic\GPhysic.cpp" />
     <ClCompile Include="physic\register\Register.cpp" />
   </ItemGroup>
@@ -323,6 +317,7 @@
     <Folder Include="GameState\State\Menu\GameOver\" />
     <Folder Include="GameState\State\Pause\" />
     <Folder Include="GameState\State\Play\" />
+    <Folder Include="physic\collision\" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
