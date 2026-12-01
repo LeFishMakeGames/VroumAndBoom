@@ -14,27 +14,26 @@ void CameraManager::Init()
 
 void CameraManager::Update(float dt)
 {
-    if (IsKeyPressed(KEY_C))
+    if (Input::Get().view)
     {
-        if (camera_mode == CameraMode::ORBITAL)
-        {
-            camera_mode = CameraMode::FREECAM;
-        }
-        else if (camera_mode == CameraMode::FREECAM)
-        {
-            camera_mode = CameraMode::ORBITAL;
-        }
+        camera_mode = ORBITAL;
+    }
+    else
+    {
+        camera_mode = FREECAM;
     }
 
     switch (camera_mode)
     {
     case FREECAM:
         UpdateCamera(&camera, CAMERA_FREE);
+        
         HideCursor();
         DisableCursor();
+        
         break;
     case ORBITAL:
-        if (IsMouseButtonDown(MOUSE_BUTTON_RIGHT))
+        if (Input::Get().mouseRDown)
         {
             Vector2 delta = GetMouseDelta();
             yaw -= delta.x * 0.005f;
@@ -42,7 +41,7 @@ void CameraManager::Update(float dt)
             pitch = Clamp(pitch, -1.5f, 1.5f); 
         }
     
-        distance -= GetMouseWheelMove() * 0.5f;
+        distance -= Input::Get().scroll * 0.5f;
         distance = Clamp(distance, 2.0f, 50.0f);
 
         camera.target = target;

@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include <memory>
 #include <vector>
 
 #include "EntityId.h"
@@ -20,9 +21,9 @@ public:
     
     
 private:
-    static constexpr std::size_t maxEntities = 1000;
-    
-    ObjectPool<GameEntity, maxEntities> pool;
+    using EntityPtr = std::unique_ptr<GameEntity>;
+
+    ObjectPool<EntityPtr, 1000> pool;
     std::vector<EntityId> removals;
     
 };

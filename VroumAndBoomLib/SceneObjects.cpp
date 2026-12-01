@@ -9,8 +9,8 @@ EntityId SceneObjects::Create(Args&&... args)
 
 GameEntity* SceneObjects::Get(EntityId id)
 {
-    GameEntity* entity = pool.Get(id);
-    return entity;
+    EntityPtr* entity = pool.Get(id);
+    return entity ? entity->get() : nullptr;
 }
 
 void SceneObjects::RequestRemove(EntityId id)

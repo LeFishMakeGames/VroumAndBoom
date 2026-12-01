@@ -16,6 +16,7 @@ void Game::Run()
     while (!WindowShouldClose())
     {
         Update(GetFrameTime());
+        Input::Update();
         
         BeginDrawing();
 

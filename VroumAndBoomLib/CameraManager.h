@@ -2,6 +2,7 @@
 #include "raylib.h"
 #include "raymath.h"
 #include "rcamera.h"
+#include "InputController.h"
 
 class CameraManager
 {
@@ -12,6 +13,7 @@ public:
     
     void begin() const {BeginMode3D(camera);}
     void End() const {EndMode3D();}
+
    
     Camera3D& GetCamera() {return camera;}
     
