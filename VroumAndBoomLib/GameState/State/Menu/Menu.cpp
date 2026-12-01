@@ -1,6 +1,14 @@
 ﻿#include "Menu.h"
 
+Menu::Menu(int screenWidth, int screenHeight)
+{
+}
+
 void Menu::Init()
+{
+}
+
+void Menu::Update(float dt)
 {
     
 }
@@ -11,7 +19,7 @@ void Menu::Render(rectangle rect)
     
     
     
-    DrawRectangle(rect.Left, rect.Top, rect.Width, rect.Height, rect.colors.gray);
+    DrawRectangle(rect.Left, rect.Top, rect.Width, rect.Height, GREEN );
     
     EndDrawing();
 }

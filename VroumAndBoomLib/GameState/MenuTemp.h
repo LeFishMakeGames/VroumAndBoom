@@ -1,27 +1,17 @@
 ﻿#pragma once
-#include "Game.h"
+#include "../Window.h"
+#include "raylib.h"
 
-class Colors
-{
-public : 
-    
-    auto gray = LIGHTGRAY;
-    auto white = RAYWHITE;
-    
-};
+
+
 
 struct rectangle
 {
-private:
-    Game* game;
-
-public:
-    
+    Window window;
     int Left = 0;
     int Top = 0;
-    int Width = game->getWidth();
-    int Height = game->getHeight();
-    Colors colors ;
+    int Width = window.getWidth();
+    int Height = window.getHeight();
 };
 
 
@@ -30,9 +20,9 @@ class menu_template
     public:
     
     
-    virtual void Init();
-    virtual void Update(float dt);
-    virtual void Render(rectangle rect);
+    virtual void Init() = 0;
+    virtual void Update(float dt) = 0;
+    virtual void Render(rectangle rect) = 0;
     
 };
 

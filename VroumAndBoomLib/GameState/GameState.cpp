@@ -2,17 +2,18 @@
 
 #include "raylib.h"
 
-void GameState::Init()
+
+
+GameState::GameState(int screenWidth, int screenHeight)
 {
+    gslist = Menus;
     if (gslist == unassigned) return;
-    
-    menu = new Menu();
-    
+    menu = new Menu(screenWidth, screenHeight);
 }
 
 void GameState::Update(float dt)
 {
-    if (IsKeyPressed(KEY_ESCAPE) || ! gslist == Menus)
+    if (IsKeyPressed(KEY_T) || !(gslist == Menus))
     {
         gslist = Menus;
     }
@@ -50,4 +51,5 @@ void GameState::Update(float dt)
 
 void GameState::Render()
 {
+    Update(GetFrameTime());
 }
