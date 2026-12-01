@@ -257,6 +257,7 @@
     <ClInclude Include="Hud.h" />
     <ClInclude Include="InputController.h" />
     <ClInclude Include="InputSnapshot.h" />
+    <ClInclude Include="Launcher.h" />
     <ClInclude Include="ObjectPool.h" />
     <ClInclude Include="SceneObjects.h" />
   </ItemGroup>
@@ -266,6 +267,7 @@
     <ClCompile Include="GameEntity.cpp" />
     <ClCompile Include="Hud.cpp" />
     <ClCompile Include="InputController.cpp" />
+    <ClCompile Include="Launcher.cpp" />
     <ClCompile Include="ObjectPool.cpp" />
     <ClCompile Include="SceneObjects.cpp" />
   </ItemGroup>

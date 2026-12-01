@@ -15,4 +15,10 @@ struct InputSnapshot
     //camera
     bool view = true;
     
+    //aim
+    float yaw = 0.f;
+    float pitch = 0.f;
+    float speed = 0.f;
+    bool  fire = false;
+    
 };

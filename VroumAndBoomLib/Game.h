@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include "CameraManager.h"
 #include "raylib.h"
+#include "Launcher.h"
 
 class Game
 {
@@ -13,5 +14,6 @@ private:
     void Render();
     
     CameraManager camera_manager;
+    Launcher launcher_;
 
 };
