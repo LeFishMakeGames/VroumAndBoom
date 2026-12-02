@@ -250,26 +250,35 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="CameraManager.h" />
-    <ClInclude Include="Game.h" />
-    <ClInclude Include="EntityId.h" />
-    <ClInclude Include="GameEntity.h" />
-    <ClInclude Include="Hud.h" />
-    <ClInclude Include="InputController.h" />
-    <ClInclude Include="InputSnapshot.h" />
-    <ClInclude Include="Launcher.h" />
-    <ClInclude Include="ObjectPool.h" />
-    <ClInclude Include="SceneObjects.h" />
+    <ClInclude Include="Camera\CameraManager.h" />
+    <ClInclude Include="Core\Game.h" />
+    <ClInclude Include="Input\InputController.h" />
+    <ClInclude Include="Input\InputSnapshot.h" />
+    <ClInclude Include="Projectiles\HeavyProjectile.h" />
+    <ClInclude Include="Projectiles\Launcher.h" />
+    <ClInclude Include="Projectiles\Projectile.h" />
+    <ClInclude Include="Projectiles\ShotSettings.h" />
+    <ClInclude Include="Projectiles\StandarProjectile.h" />
+    <ClInclude Include="Projectiles\TrajectoryPredictor.h" />
+    <ClInclude Include="Scene\EntityId.h" />
+    <ClInclude Include="Scene\GameEntity.h" />
+    <ClInclude Include="Scene\ObjectPool.h" />
+    <ClInclude Include="Scene\SceneObjects.h" />
+    <ClInclude Include="UI\Hud.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="CameraManager.cpp" />
-    <ClCompile Include="Game.cpp" />
-    <ClCompile Include="GameEntity.cpp" />
-    <ClCompile Include="Hud.cpp" />
-    <ClCompile Include="InputController.cpp" />
-    <ClCompile Include="Launcher.cpp" />
-    <ClCompile Include="ObjectPool.cpp" />
-    <ClCompile Include="SceneObjects.cpp" />
+    <ClCompile Include="Camera\CameraManager.cpp" />
+    <ClCompile Include="Core\Game.cpp" />
+    <ClCompile Include="Input\InputController.cpp" />
+    <ClCompile Include="Projectiles\HeavyProjectile.cpp" />
+    <ClCompile Include="Projectiles\Launcher.cpp" />
+    <ClCompile Include="Projectiles\Projectile.cpp" />
+    <ClCompile Include="Projectiles\StandarProjectile.cpp" />
+    <ClCompile Include="Projectiles\TrajectoryPredictor.cpp" />
+    <ClCompile Include="Scene\GameEntity.cpp" />
+    <ClCompile Include="Scene\ObjectPool.cpp" />
+    <ClCompile Include="Scene\SceneObjects.cpp" />
+    <ClCompile Include="UI\Hud.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Cyclone_Library\Cyclone_Library.vcxproj">

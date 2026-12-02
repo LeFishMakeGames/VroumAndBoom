@@ -1,7 +1,7 @@
-#include "Game.h"
+#include "Core/Game.h"
 #include "raylib.h"
 
-#include "resource_dir.h"	// utility header for SearchAndSetResourceDir
+#include "resource_dir.h"
 
 int main ()
 {

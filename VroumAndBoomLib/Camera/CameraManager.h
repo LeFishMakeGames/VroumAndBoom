@@ -2,7 +2,7 @@
 #include "raylib.h"
 #include "raymath.h"
 #include "rcamera.h"
-#include "InputController.h"
+#include "Input/InputController.h"
 
 class CameraManager
 {

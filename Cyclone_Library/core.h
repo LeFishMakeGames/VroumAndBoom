@@ -309,7 +309,7 @@ namespace cyclone {
          */
         real scalarProduct(const Vector3 &vector) const
         {
-            return 0;
+            return x*vector.x + y*vector.y + z*vector.z;
         }
 
         /**
@@ -318,7 +318,7 @@ namespace cyclone {
          */
         real operator *(const Vector3 &vector) const
         {
-            return 0;
+            return x*vector.x + y*vector.y + z*vector.z;
         }
 
         /**
@@ -326,19 +326,21 @@ namespace cyclone {
          */
         void addScaledVector(const Vector3& vector, real scale)
         {
-
+            x += vector.x * scale;
+            y += vector.y * scale;
+            z += vector.z * scale;
         }
 
         /** Gets the magnitude of this vector. */
         real magnitude() const
         {
-            return 0;
+            return real_sqrt(x*x+y*y+z*z);
         }
 
         /** Gets the squared magnitude of this vector. */
         real squareMagnitude() const
         {
-            return 0;
+            return x*x+y*y+z*z;
         }
 
         /** Limits the size of the vector to the given maximum. */
@@ -356,7 +358,11 @@ namespace cyclone {
         /** Turns a non-zero vector into a vector of unit length. */
         void normalise()
         {
-
+            real l = magnitude();
+            if (l > 0)
+            {
+                (*this) *= ((real)1)/l;
+            }
         }
 
         /** Returns the normalised version of a vector. */

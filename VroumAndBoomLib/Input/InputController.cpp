@@ -25,18 +25,24 @@ InputSnapshot InputController::capture()
     const float dt = GetFrameTime();
     const float turnSpeed = 90.0f;
     const float power = 15.0f;
+    
+    if (IsKeyDown(KEY_A)) snap.yaw   -= turnSpeed * dt;
+    if (IsKeyDown(KEY_D)) snap.yaw   += turnSpeed * dt;
 
-    if (IsKeyDown(KEY_LEFT)) snap.yaw   += turnSpeed * dt;
-    if (IsKeyDown(KEY_RIGHT)) snap.yaw   -= turnSpeed * dt;
+    if (IsKeyDown(KEY_W)) snap.pitch += turnSpeed * dt;
+    if (IsKeyDown(KEY_S)) snap.pitch -= turnSpeed * dt;
 
-    if (IsKeyDown(KEY_UP)) snap.pitch += turnSpeed * dt;
-    if (IsKeyDown(KEY_DOWN)) snap.pitch -= turnSpeed * dt;
-
-    if (IsKeyDown(KEY_PAGE_UP)) snap.speed += power * dt;
-    if (IsKeyDown(KEY_PAGE_DOWN)) snap.speed -= power * dt;
+    if (IsKeyDown(KEY_E)) snap.speed += power * dt;
+    if (IsKeyDown(KEY_Q)) snap.speed -= power * dt;
 
     snap.pitch = std::clamp(snap.pitch, -15.0f, 75.0f);
-    snap.fire  = IsKeyPressed(KEY_SPACE);
+    snap.speed = std::clamp(snap.speed, 5.0f, 40.0f);
+
+    snap.projectileSlot = 0;
+    if (IsKeyPressed(KEY_ONE)) snap.projectileSlot = 1;
+    if (IsKeyPressed(KEY_TWO)) snap.projectileSlot = 2;
+
+    snap.fire = IsKeyPressed(KEY_SPACE);
 
     return snap;
 }
