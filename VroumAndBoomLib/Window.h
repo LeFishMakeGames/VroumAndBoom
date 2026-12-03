@@ -4,11 +4,11 @@ class Window
 {
 public:
     
-    int getWidth() const
+    int GetWidth() const
     {
         return screenWidth;
     }
-    int getHeight() const
+    int GetHeight() const
     {
         return screenHeight;
     }

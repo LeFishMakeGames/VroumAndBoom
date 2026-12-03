@@ -11,11 +11,12 @@ public:
     void Update(float dt);
     void Render();
     
-    void begin() const {BeginMode3D(camera);}
-    void End() const {EndMode3D();}
+    void Begin() const { BeginMode3D(camera); }
+    void End() const { EndMode3D(); }
 
    
     Camera3D& GetCamera() {return camera;}
+    void SetTarget(const Vector3& newTarget) { target = newTarget; }
     
     
 private:
@@ -30,7 +31,7 @@ private:
         ORBITAL,
         FREECAM
     };
-    CameraMode camera_mode = CameraMode::ORBITAL;
+    CameraMode cameraMode = CameraMode::ORBITAL;
     
     const char* CameraModeToString(CameraMode mode)
     {
@@ -39,5 +40,6 @@ private:
         case ORBITAL: return "Orbital";
         case FREECAM: return "Freecam";
         }
+        return "";
     }
 };

@@ -6,42 +6,42 @@
 
 GameState::GameState(int screenWidth, int screenHeight)
 {
-    gslist = Menus;
-    if (gslist == unassigned) return;
+    gslist = MENUS;
+    if (gslist == UNASSIGNED) return;
     menu = new Menu(screenWidth, screenHeight);
 }
 
 void GameState::Update(float dt)
 {
-    if (IsKeyPressed(KEY_T) || !(gslist == Menus))
+    if (IsKeyPressed(KEY_T) || !(gslist == MENUS))
     {
-        gslist = Menus;
+        gslist = MENUS;
     }
-    if (IsKeyPressed(KEY_SPACE) ||  ! gslist == Playing)
+    if (IsKeyPressed(KEY_SPACE) ||  ! gslist == PLAYING)
     {
-        gslist = Playing;
+        gslist = PLAYING;
     }
-    if (IsKeyPressed(KEY_P) ||  ! gslist == Paused)
+    if (IsKeyPressed(KEY_P) ||  ! gslist == PAUSED)
     {
-        gslist = Paused;
+        gslist = PAUSED;
     }
-    if (IsKeyPressed(KEY_P) ||   gslist == Paused)
+    if (IsKeyPressed(KEY_P) ||   gslist == PAUSED)
     {
-        gslist = Playing;
+        gslist = PLAYING;
     }
     
     switch (gslist)
     {
         
-    case Menus:
+    case MENUS:
         menu->Render(rect);
         break;
         
-    case Playing:
+    case PLAYING:
         
         break;
         
-    case Paused:
+    case PAUSED:
         
         break;
     }

@@ -16,6 +16,7 @@ public:
     void Draw() override;
 
     void Integrate(cyclone::real dt);
+    void AdvanceAge(cyclone::real dt);
 
     void RefreshTransforms();
 

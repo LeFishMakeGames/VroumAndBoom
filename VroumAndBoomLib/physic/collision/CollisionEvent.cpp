@@ -3,96 +3,114 @@
 
 namespace
 {
-struct Agg { Vec3 point, normal; Real speed; };
+    struct Agg { Vec3 point, normal; Real speed; };
 
-PairKey makeKey(EntityId a, EntityId b, bool& swapped) 
-{
-    swapped = (b < a);
-    PairKey k; k.a = swapped ? b : a; k.b = swapped ? a : b;
-    return k;
+    PairKey MakeKey(EntityId a, EntityId b, bool& swapped)
+    {
+        swapped = (b < a);
+        PairKey k;
+        k.a = swapped ? b : a;
+        k.b = swapped ? a : b;
+        return k;
+    }
+
+    CollisionEvent MakeEvent(CollisionEventType t, const PairKey& k, const Vec3& p,
+                             const Vec3& n, Real speed, std::uint64_t step)
+    {
+        CollisionEvent e;
+        e.type = t;
+        e.idA = k.a;
+        e.idB = k.b;
+        e.point = p;
+        e.normal = n;
+        e.impactSpeed = speed;
+        e.stepIndex = step;
+        return e;
+    }
 }
 
-CollisionEvent makeEvent(CollisionEventType t, const PairKey& k, const Vec3& p,
-                         const Vec3& n, Real speed, std::uint64_t step) 
-{
-    CollisionEvent e;
-    e.type = t; e.idA = k.a; e.idB = k.b;
-    e.point = p; e.normal = n; e.impactSpeed = speed; e.stepIndex = step;
-    return e;
-}
-} 
-
-void CollisionEventGenerator::generate(const std::vector<ContactSnapshot>& snaps, Coverage coverage,
-                                       std::uint64_t stepIndex, std::vector<CollisionEvent>& out) 
+void CollisionEventGenerator::Generate(const std::vector<ContactSnapshot>& snaps, Coverage coverage,
+                                       std::uint64_t stepIndex, std::vector<CollisionEvent>& out)
 {
     using namespace EventThresholds;
 
     std::map<PairKey, Agg> present;
-    for (const ContactSnapshot& s : snaps) 
+    for (const ContactSnapshot& s : snaps)
     {
         bool swapped = false;
-        PairKey key = makeKey(s.idA, s.idB, swapped);
+        PairKey key = MakeKey(s.idA, s.idB, swapped);
         Vec3 n = swapped ? Vec3(-s.normal.x, -s.normal.y, -s.normal.z) : s.normal;
         auto it = present.find(key);
-        if (it == present.end()) {
-            Agg a; a.point = s.point; a.normal = n; a.speed = s.closingSpeed;
-            present.insert(std::make_pair(key, a));
-        } 
-        else if (s.closingSpeed > it->second.speed) 
+        if (it == present.end())
         {
-            it->second.point = s.point; it->second.normal = n; it->second.speed = s.closingSpeed;
+            Agg a;
+            a.point = s.point;
+            a.normal = n;
+            a.speed = s.closingSpeed;
+            present.insert(std::make_pair(key, a));
+        }
+        else if (s.closingSpeed > it->second.speed)
+        {
+            it->second.point = s.point;
+            it->second.normal = n;
+            it->second.speed = s.closingSpeed;
         }
     }
 
-    for (const auto& kv : present) 
+    for (const auto& kv : present)
     {
         const PairKey& key = kv.first;
         const Agg& a = kv.second;
-        auto st = active_.find(key);
-        if (st == active_.end())
+        auto st = active.find(key);
+        if (st == active.end())
         {
-            if (a.speed >= kEnterSpeed) 
+            if (a.speed >= ENTER_SPEED)
             {
                 CollisionPairState s;
-                s.lastPoint = a.point; s.lastNormal = a.normal; s.lastSpeed = a.speed;
-                active_.insert(std::make_pair(key, s));
-                out.push_back(makeEvent(CollisionEventType::Enter, key, a.point, a.normal, a.speed, stepIndex));
+                s.lastPoint = a.point;
+                s.lastNormal = a.normal;
+                s.lastSpeed = a.speed;
+                active.insert(std::make_pair(key, s));
+                out.push_back(MakeEvent(CollisionEventType::ENTER, key, a.point, a.normal, a.speed, stepIndex));
             }
             continue;
         }
         CollisionPairState& s = st->second;
         s.missingFrames = 0;
-        s.lastPoint = a.point; s.lastNormal = a.normal; s.lastSpeed = a.speed;
-        if (a.speed <= kQuietSpeed) 
+        s.lastPoint = a.point;
+        s.lastNormal = a.normal;
+        s.lastSpeed = a.speed;
+        if (a.speed <= QUIET_SPEED)
         {
-            if (++s.quietFrames >= kQuietStepsToExit)
+            if (++s.quietFrames >= QUIET_STEPS_TO_EXIT)
             {
-                out.push_back(makeEvent(CollisionEventType::Exit, key, a.point, a.normal, a.speed, stepIndex));
-                active_.erase(st);
+                out.push_back(MakeEvent(CollisionEventType::EXIT, key, a.point, a.normal, a.speed, stepIndex));
+                active.erase(st);
             }
-        } 
-        else 
+        }
+        else
         {
             s.quietFrames = 0;
         }
     }
-    if (coverage == Coverage::Complete) 
+    if (coverage == Coverage::COMPLETE)
     {
-        for (auto it = active_.begin(); it != active_.end();) 
+        for (auto it = active.begin(); it != active.end();)
         {
             if (present.count(it->first))
             {
-                ++it; continue;
+                ++it;
+                continue;
             }
             CollisionPairState& s = it->second;
             s.quietFrames = 0;
-            if (++s.missingFrames >= kMissingStepsToExit) 
+            if (++s.missingFrames >= MISSING_STEPS_TO_EXIT)
             {
-                out.push_back(makeEvent(CollisionEventType::Exit, it->first, s.lastPoint,
+                out.push_back(MakeEvent(CollisionEventType::EXIT, it->first, s.lastPoint,
                                         s.lastNormal, s.lastSpeed, stepIndex));
-                it = active_.erase(it);
-            } 
-            else 
+                it = active.erase(it);
+            }
+            else
             {
                 ++it;
             }
@@ -100,68 +118,74 @@ void CollisionEventGenerator::generate(const std::vector<ContactSnapshot>& snaps
     }
 }
 
-void CollisionEventGenerator::reset()
+void CollisionEventGenerator::Reset()
 {
-    active_.clear();
+    active.clear();
 }
 
-void CollisionEventGenerator::purgeEntity(EntityId id)
+void CollisionEventGenerator::PurgeEntity(EntityId id)
 {
-    for (auto it = active_.begin(); it != active_.end();)
+    for (auto it = active.begin(); it != active.end();)
     {
-        if (it->first.a == id || it->first.b == id) it = active_.erase(it);
+        if (it->first.a == id || it->first.b == id) it = active.erase(it);
         else ++it;
     }
 }
 
-CollisionEventDispatcher::Token CollisionEventDispatcher::subscribe(ICollisionListener* l) 
+CollisionEventDispatcher::Token CollisionEventDispatcher::Subscribe(ICollisionListener* l)
 {
-    Entry e; e.token = next_++; e.listener = l;
-    entries_.push_back(e);
+    Entry e;
+    e.token = next++;
+    e.listener = l;
+    entries.push_back(e);
     return e.token;
 }
 
-void CollisionEventDispatcher::unsubscribe(Token token) 
+void CollisionEventDispatcher::Unsubscribe(Token token)
 {
-    for (std::size_t i = 0; i < entries_.size(); ++i) 
+    for (std::size_t i = 0; i < entries.size(); ++i)
     {
-        if (entries_[i].token != token) continue;
-        if (depth_ > 0)
+        if (entries[i].token != token) continue;
+        if (depth > 0)
         {
-            entries_[i].listener = nullptr; dirty_ = true;
+            entries[i].listener = nullptr;
+            dirty = true;
         }
-        else entries_.erase(entries_.begin() + i);
+        else
+        {
+            entries.erase(entries.begin() + i);
+        }
         return;
     }
 }
 
-void CollisionEventDispatcher::publish(const std::vector<CollisionEvent>& events)
+void CollisionEventDispatcher::Publish(const std::vector<CollisionEvent>& events)
 {
     std::vector<CollisionEvent> local(events);
-    ++depth_;
-    const std::size_t n = entries_.size();
-    for (const CollisionEvent& ev : local) 
+    ++depth;
+    const std::size_t n = entries.size();
+    for (const CollisionEvent& ev : local)
     {
-        for (std::size_t i = 0; i < n; ++i) 
+        for (std::size_t i = 0; i < n; ++i)
         {
-            ICollisionListener* l = entries_[i].listener;
-            if (l) l->onCollision(ev);
+            ICollisionListener* l = entries[i].listener;
+            if (l) l->OnCollision(ev);
         }
     }
-    if (--depth_ == 0 && dirty_) 
+    if (--depth == 0 && dirty)
     {
-        entries_.erase(std::remove_if(entries_.begin(), entries_.end(),
+        entries.erase(std::remove_if(entries.begin(), entries.end(),
                        [](const Entry& e)
                        {
                            return e.listener == nullptr;
-                       }), entries_.end());
-        dirty_ = false;
+                       }), entries.end());
+        dirty = false;
     }
 }
 
-std::size_t CollisionEventDispatcher::listenerCount() const 
+std::size_t CollisionEventDispatcher::ListenerCount() const
 {
     std::size_t c = 0;
-    for (const Entry& e : entries_) if (e.listener) ++c;
+    for (const Entry& e : entries) if (e.listener) ++c;
     return c;
 }

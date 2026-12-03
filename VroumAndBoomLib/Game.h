@@ -1,8 +1,9 @@
 ﻿#pragma once
-#include "CameraManager.h"
 #include "GameState/GameState.h"
 #include "Window.h"
 #include "raylib.h"
+#include "Camera/CameraManager.h"
+
 class Game
 {
 public:

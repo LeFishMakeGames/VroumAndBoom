@@ -16,14 +16,14 @@ void CameraManager::Update(float dt)
 {
     if (Input::Get().view)
     {
-        camera_mode = ORBITAL;
+        cameraMode = ORBITAL;
     }
     else
     {
-        camera_mode = FREECAM;
+        cameraMode = FREECAM;
     }
 
-    switch (camera_mode)
+    switch (cameraMode)
     {
     case FREECAM:
         UpdateCamera(&camera, CAMERA_FREE);
@@ -54,5 +54,5 @@ void CameraManager::Update(float dt)
 
 void CameraManager::Render()
 {
-    DrawText(TextFormat("Mode de camera: %s", CameraModeToString(camera_mode)), 10, 10, 20, BLACK);
+    DrawText(TextFormat("Mode de camera: %s", CameraModeToString(cameraMode)), 10, 10, 20, BLACK);
 }

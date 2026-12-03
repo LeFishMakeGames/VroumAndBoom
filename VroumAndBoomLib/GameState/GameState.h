@@ -4,10 +4,10 @@
 
 enum GameStateList
 {
-    unassigned,
-    Menus,
-    Playing,
-    Paused,
+    UNASSIGNED,
+    MENUS,
+    PLAYING,
+    PAUSED,
 };
 
 class GameState

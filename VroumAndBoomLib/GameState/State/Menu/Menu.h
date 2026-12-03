@@ -4,8 +4,8 @@
 class Menu : public menu_template
 {
 private : 
-    int m_screenWidth;
-    int m_screenHeight;
+    int screenWidth;
+    int screenHeight;
     
 public:
     Menu(int screenWidth, int screenHeight);

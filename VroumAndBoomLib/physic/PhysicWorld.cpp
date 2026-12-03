@@ -3,167 +3,172 @@
 using namespace cyclone;
 
 PhysicsWorld::PhysicsWorld(unsigned maxContacts, unsigned velIter, unsigned posIter)
-    : contacts_(maxContacts), resolver_(1u)
+    : contacts(maxContacts), resolver(1u)
 {
-    resolver_.setIterations(velIter, posIter);
-    resolver_.setObserver(&observer_);
-    data_.contactArray = contacts_.data();
-    data_.friction = (real)0.5;
-    data_.restitution = (real)0;
-    data_.tolerance = (real)0.1;
-    data_.reset(maxContacts);
+    resolver.setIterations(velIter, posIter);
+    resolver.setObserver(&observer);
+    data.contactArray = contacts.data();
+    data.friction = (real)0.5;
+    data.restitution = (real)0;
+    data.tolerance = (real)0.1;
+    data.reset(maxContacts);
 }
 
-bool PhysicsWorld::add(EntityId id, RigidBody& body, CollisionPrimitive& col, ShapeKind kind)
+bool PhysicsWorld::Add(EntityId id, RigidBody& body, CollisionPrimitive& col, ShapeKind kind)
 {
-    for (const PhysicsRegistration& r : regs_)
+    for (const PhysicsRegistration& r : regs)
         if (r.id == id || r.bodyPtr == &body) return false;
     PhysicsRegistration r;
-    r.id = id; r.bodyPtr = &body; r.colliderPtr = &col; r.kind = kind;
-    regs_.push_back(r);
-    observer_.bind(&body, id);
+    r.id = id;
+    r.bodyPtr = &body;
+    r.colliderPtr = &col;
+    r.kind = kind;
+    regs.push_back(r);
+    observer.Bind(&body, id);
     return true;
 }
 
-bool PhysicsWorld::registerSphere(EntityId id, RigidBody& body, CollisionSphere& s)
+bool PhysicsWorld::RegisterSphere(EntityId id, RigidBody& body, CollisionSphere& s)
 {
-    return add(id, body, s, ShapeKind::Sphere);
+    return Add(id, body, s, ShapeKind::SPHERE);
 }
 
-bool PhysicsWorld::registerBox(EntityId id, RigidBody& body, CollisionBox& b)
+bool PhysicsWorld::RegisterBox(EntityId id, RigidBody& body, CollisionBox& b)
 {
-    return add(id, body, b, ShapeKind::Box);
+    return Add(id, body, b, ShapeKind::BOX);
 }
 
-void PhysicsWorld::registerPlane(CollisionPlane& plane)
+void PhysicsWorld::RegisterPlane(CollisionPlane& plane)
 {
-    planes_.push_back(&plane);
+    planes.push_back(&plane);
 }
 
-
-bool PhysicsWorld::isRegistered(EntityId id) const
+bool PhysicsWorld::IsRegistered(EntityId id) const
 {
-    for (const PhysicsRegistration& r : regs_) if (r.id == id) return true;
+    for (const PhysicsRegistration& r : regs) if (r.id == id) return true;
     return false;
 }
 
-
-void PhysicsWorld::unregisterObject(EntityId id)
+void PhysicsWorld::UnregisterObject(EntityId id)
 {
-    if (dispatching_) { pendingUnregister_.push_back(id); return; }
-    for (std::size_t i = 0; i < regs_.size(); ++i)
+    if (dispatching) { pendingUnregister.push_back(id); return; }
+    for (std::size_t i = 0; i < regs.size(); ++i)
     {
-        if (regs_[i].id == id) 
+        if (regs[i].id == id)
         {
-            observer_.unbind(regs_[i].bodyPtr);
-            regs_.erase(regs_.begin() + i);
+            observer.Unbind(regs[i].bodyPtr);
+            regs.erase(regs.begin() + i);
             break;
         }
     }
-    generator_.purgeEntity(id);
+    generator.PurgeEntity(id);
 }
 
-void PhysicsWorld::reset()
+void PhysicsWorld::Reset()
 {
-    generator_.reset();
-    stepIndex_ = 0;
-    integrations_ = 0;
-    observer_.beginStep();
-    data_.reset((unsigned)contacts_.size());
+    generator.Reset();
+    stepIndex = 0;
+    integrations = 0;
+    observer.BeginStep();
+    data.reset((unsigned)contacts.size());
 }
 
-void PhysicsWorld::setMaterial(real friction, real restitution, real tolerance)
+void PhysicsWorld::SetMaterial(real friction, real restitution, real tolerance)
 {
-    data_.friction = friction; data_.restitution = restitution; data_.tolerance = tolerance;
+    data.friction = friction;
+    data.restitution = restitution;
+    data.tolerance = tolerance;
 }
 
-unsigned PhysicsWorld::contactsInvolving(const RigidBody* body) const
+unsigned PhysicsWorld::ContactsInvolving(const RigidBody* body) const
 {
     unsigned n = 0;
-    for (unsigned i = 0; i < data_.contactCount; ++i)
-        if (contacts_[i].body[0] == body || contacts_[i].body[1] == body) ++n;
+    for (unsigned i = 0; i < data.contactCount; ++i)
+        if (contacts[i].body[0] == body || contacts[i].body[1] == body) ++n;
     return n;
 }
 
-unsigned PhysicsWorld::detectPair(const PhysicsRegistration& a, const PhysicsRegistration& b, CollisionData* d)
+unsigned PhysicsWorld::DetectPair(const PhysicsRegistration& a, const PhysicsRegistration& b, CollisionData* d)
 {
-    if (a.kind == ShapeKind::Sphere && b.kind == ShapeKind::Sphere)
+    if (a.kind == ShapeKind::SPHERE && b.kind == ShapeKind::SPHERE)
         return CollisionDetector::sphereAndSphere(*static_cast<CollisionSphere*>(a.colliderPtr), *static_cast<CollisionSphere*>(b.colliderPtr), d);
-    
-    if (a.kind == ShapeKind::Box && b.kind == ShapeKind::Box)
+
+    if (a.kind == ShapeKind::BOX && b.kind == ShapeKind::BOX)
         return CollisionDetector::boxAndBox(*static_cast<CollisionBox*>(a.colliderPtr), *static_cast<CollisionBox*>(b.colliderPtr), d);
-    
-    const PhysicsRegistration& box    = (a.kind == ShapeKind::Box) ? a : b;
-    const PhysicsRegistration& sphere = (a.kind == ShapeKind::Box) ? b : a;
+
+    const PhysicsRegistration& box    = (a.kind == ShapeKind::BOX) ? a : b;
+    const PhysicsRegistration& sphere = (a.kind == ShapeKind::BOX) ? b : a;
     return CollisionDetector::boxAndSphere(*static_cast<CollisionBox*>(box.colliderPtr), *static_cast<CollisionSphere*>(sphere.colliderPtr), d);
 }
 
-Coverage PhysicsWorld::buildContacts()
+Coverage PhysicsWorld::BuildContacts()
 {
-    for (PhysicsRegistration& r : regs_) r.colliderPtr->calculateInternals();
+    for (PhysicsRegistration& r : regs) r.colliderPtr->calculateInternals();
 
-    data_.reset((unsigned)contacts_.size());
-    Coverage coverage = Coverage::Complete;
+    data.reset((unsigned)contacts.size());
+    Coverage coverage = Coverage::COMPLETE;
 
-    for (std::size_t i = 0; i < regs_.size(); ++i) 
+    for (std::size_t i = 0; i < regs.size(); ++i)
+    {
+        const bool fixedI = IsFixed(regs[i]);
+
+        for (std::size_t j = i + 1; j < regs.size(); ++j)
         {
-        const bool fixedI = isFixed(regs_[i]);
-
-        for (std::size_t j = i + 1; j < regs_.size(); ++j) 
-        {
-            if (fixedI && isFixed(regs_[j])) continue;
-            if (!data_.hasMoreContacts()) { coverage = Coverage::Incomplete; continue; }
-            detectPair(regs_[i], regs_[j], &data_);
+            if (fixedI && IsFixed(regs[j])) continue;
+            if (!data.hasMoreContacts()) { coverage = Coverage::INCOMPLETE; continue; }
+            DetectPair(regs[i], regs[j], &data);
         }
 
         if (fixedI) continue;
-        for (CollisionPlane* p : planes_) 
+        for (CollisionPlane* p : planes)
+        {
+            if (!data.hasMoreContacts())
             {
-            if (!data_.hasMoreContacts())
-            {
-                coverage = Coverage::Incomplete; continue;
+                coverage = Coverage::INCOMPLETE;
+                continue;
             }
-            if (regs_[i].kind == ShapeKind::Sphere)
-                CollisionDetector::sphereAndHalfSpace(*static_cast<CollisionSphere*>(regs_[i].colliderPtr), *p, &data_);
+            if (regs[i].kind == ShapeKind::SPHERE)
+                CollisionDetector::sphereAndHalfSpace(*static_cast<CollisionSphere*>(regs[i].colliderPtr), *p, &data);
             else
-                CollisionDetector::boxAndHalfSpace(*static_cast<CollisionBox*>(regs_[i].colliderPtr), *p, &data_);
+                CollisionDetector::boxAndHalfSpace(*static_cast<CollisionBox*>(regs[i].colliderPtr), *p, &data);
         }
     }
     return coverage;
 }
 
-unsigned PhysicsWorld::detectContacts()
+unsigned PhysicsWorld::DetectContacts()
 {
-    lastCoverage_ = buildContacts();
-    return data_.contactCount;
+    lastCoverage = BuildContacts();
+    return data.contactCount;
 }
 
-void PhysicsWorld::step(real dt)
+void PhysicsWorld::Step(real dt)
 {
-    for (PhysicsRegistration& r : regs_)
-        if (!isFixed(r))
+    for (PhysicsRegistration& r : regs)
+        if (!IsFixed(r))
         {
-            r.bodyPtr->integrate(dt); ++integrations_;
+            r.bodyPtr->integrate(dt);
+            ++integrations;
         }
-    
-    lastCoverage_ = buildContacts();
-    
-    observer_.beginStep();
-    resolver_.resolveContacts(data_.contactArray, data_.contactCount, dt);
-    
-    for (PhysicsRegistration& r : regs_) 
+
+    lastCoverage = BuildContacts();
+
+    observer.BeginStep();
+    resolver.resolveContacts(data.contactArray, data.contactCount, dt);
+
+    for (PhysicsRegistration& r : regs)
     {
         r.bodyPtr->calculateDerivedData();
         r.colliderPtr->calculateInternals();
     }
-    
+
     std::vector<CollisionEvent> events;
-    generator_.generate(observer_.snapshots(), lastCoverage_, stepIndex_++, events);
-    
-    dispatching_ = true;
-    dispatcher_.publish(events);
-    dispatching_ = false;
+    generator.Generate(observer.Snapshots(), lastCoverage, stepIndex++, events);
+
+    dispatching = true;
+    dispatcher.Publish(events);
+    dispatching = false;
     std::vector<EntityId> pending;
-    pending.swap(pendingUnregister_);
-    for (EntityId id : pending) unregisterObject(id);
+    pending.swap(pendingUnregister);
+    for (EntityId id : pending) UnregisterObject(id);
 }

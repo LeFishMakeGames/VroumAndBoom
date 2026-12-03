@@ -10,8 +10,8 @@ struct rectangle
     Window window;
     int Left = 0;
     int Top = 0;
-    int Width = window.getWidth();
-    int Height = window.getHeight();
+    int Width = window.GetWidth();
+    int Height = window.GetHeight();
 };
 
 

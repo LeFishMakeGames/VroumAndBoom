@@ -14,8 +14,8 @@ void Launcher::Update(float dt)
     pitch = input.pitch;
     speed = input.speed;
 
-    if (input.projectileSlot == 1) kind = ProjectileKind::Standard;
-    if (input.projectileSlot == 2) kind = ProjectileKind::Heavy;
+    if (input.projectileSlot == 1) kind = ProjectileKind::STANDARD;
+    if (input.projectileSlot == 2) kind = ProjectileKind::HEAVY;
 }
 
 ShotSettings Launcher::GetShotSettings() const

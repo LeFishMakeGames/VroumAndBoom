@@ -7,21 +7,21 @@
 class SnapshotObserver : public cyclone::ContactObserver
 {
 public:
-    void bind(const cyclone::RigidBody* body, EntityId id)
+    void Bind(const cyclone::RigidBody* body, EntityId id)
     {
-        ids_[body] = id;
+        ids[body] = id;
     }
-   
-    void unbind(const cyclone::RigidBody* body)
+
+    void Unbind(const cyclone::RigidBody* body)
     {
-        ids_.erase(body);
+        ids.erase(body);
     }
-    
-    void beginStep() { snapshots_.clear(); }
-   
-    const std::vector<ContactSnapshot>& snapshots() const
+
+    void BeginStep() { snapshots.clear(); }
+
+    const std::vector<ContactSnapshot>& Snapshots() const
     {
-        return snapshots_;
+        return snapshots;
     }
 
     void onContactsPrepared(const cyclone::Contact* contacts, unsigned count) override
@@ -30,30 +30,32 @@ public:
         {
             const cyclone::Contact& c = contacts[i];
             EntityId a, b;
-            if (!c.body[0] || !lookup(c.body[0], a)) continue;
+            if (!c.body[0] || !Lookup(c.body[0], a)) continue;
             if (c.body[1])
             {
-                if (!lookup(c.body[1], b)) continue;
+                if (!Lookup(c.body[1], b)) continue;
             }
-            else b = EntityId::worldGround();
+            else b = EntityId::WorldGround();
 
             ContactSnapshot s;
-            s.idA = a; s.idB = b;
+            s.idA = a;
+            s.idB = b;
             s.point = c.contactPoint;
             s.normal = c.contactNormal;
             s.closingSpeed = c.getClosingSpeed();
-            snapshots_.push_back(s);
+            snapshots.push_back(s);
         }
     }
 
 private:
-    bool lookup(const cyclone::RigidBody* b, EntityId& out) const
+    bool Lookup(const cyclone::RigidBody* b, EntityId& out) const
     {
-        auto it = ids_.find(b);
-        if (it == ids_.end()) return false;
+        auto it = ids.find(b);
+        if (it == ids.end()) return false;
         out = it->second;
         return true;
     }
-    std::unordered_map<const cyclone::RigidBody*, EntityId> ids_;
-    std::vector<ContactSnapshot> snapshots_;
+
+    std::unordered_map<const cyclone::RigidBody*, EntityId> ids;
+    std::vector<ContactSnapshot> snapshots;
 };

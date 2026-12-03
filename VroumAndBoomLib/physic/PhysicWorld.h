@@ -6,108 +6,107 @@
 #include "collision/CollisionEvent.h"
 #include "collision/Observer.h"
 
-enum class ShapeKind { Sphere, Box };
+enum class ShapeKind { SPHERE, BOX };
 
-struct PhysicsRegistration 
+struct PhysicsRegistration
 {
     EntityId id;
     cyclone::RigidBody* bodyPtr = nullptr;
     cyclone::CollisionPrimitive* colliderPtr = nullptr;
-    ShapeKind kind = ShapeKind::Sphere;
+    ShapeKind kind = ShapeKind::SPHERE;
 };
 
-class PhysicsWorld 
+class PhysicsWorld
 {
 public:
     explicit PhysicsWorld(unsigned maxContacts = 256, unsigned velocityIterations = 100,
                           unsigned positionIterations = 100);
     PhysicsWorld(const PhysicsWorld&) = delete;
     PhysicsWorld& operator=(const PhysicsWorld&) = delete;
-    
-    bool registerSphere(EntityId id, cyclone::RigidBody& body, cyclone::CollisionSphere& sphere);
-    bool registerBox(EntityId id, cyclone::RigidBody& body, cyclone::CollisionBox& box);
-    void registerPlane(cyclone::CollisionPlane& plane);
-    void unregisterObject(EntityId id);
-    
-    void step(cyclone::real dt);
-    unsigned detectContacts();
-    void reset();
-    
-    void resetEventHistory()
-    {
-        generator_.reset();
-    }
-    void setMaterial(cyclone::real friction, cyclone::real restitution, cyclone::real tolerance = (cyclone::real)0.1);
 
-    CollisionEventDispatcher::Token subscribe(ICollisionListener* l)
+    bool RegisterSphere(EntityId id, cyclone::RigidBody& body, cyclone::CollisionSphere& sphere);
+    bool RegisterBox(EntityId id, cyclone::RigidBody& body, cyclone::CollisionBox& box);
+    void RegisterPlane(cyclone::CollisionPlane& plane);
+    void UnregisterObject(EntityId id);
+
+    void Step(cyclone::real dt);
+    unsigned DetectContacts();
+    void Reset();
+
+    void ResetEventHistory()
     {
-        return dispatcher_.subscribe(l);
+        generator.Reset();
     }
-    
-    void unsubscribe(CollisionEventDispatcher::Token t)
+    void SetMaterial(cyclone::real friction, cyclone::real restitution, cyclone::real tolerance = (cyclone::real)0.1);
+
+    CollisionEventDispatcher::Token Subscribe(ICollisionListener* l)
     {
-        dispatcher_.unsubscribe(t);
+        return dispatcher.Subscribe(l);
     }
 
-    std::size_t registrationCount() const
+    void Unsubscribe(CollisionEventDispatcher::Token t)
     {
-        return regs_.size();
+        dispatcher.Unsubscribe(t);
     }
-    
-    bool isRegistered(EntityId id) const;
-    
-    unsigned lastContactCount() const
+
+    std::size_t RegistrationCount() const
     {
-        return data_.contactCount;
+        return regs.size();
     }
-    
-    int contactsLeft() const
+
+    bool IsRegistered(EntityId id) const;
+
+    unsigned LastContactCount() const
     {
-        return data_.contactsLeft;
+        return data.contactCount;
     }
-    
-    bool lastStepComplete() const
+
+    int ContactsLeft() const
     {
-        return lastCoverage_ == Coverage::Complete;
+        return data.contactsLeft;
     }
-    
-    unsigned contactsInvolving(const cyclone::RigidBody* body) const;
-    
-    std::uint64_t integrationCount() const
+
+    bool LastStepComplete() const
     {
-        return integrations_;
+        return lastCoverage == Coverage::COMPLETE;
     }
-   
-    std::size_t activePairCount() const
+
+    unsigned ContactsInvolving(const cyclone::RigidBody* body) const;
+
+    std::uint64_t IntegrationCount() const
     {
-        return generator_.activePairCount();
+        return integrations;
+    }
+
+    std::size_t ActivePairCount() const
+    {
+        return generator.ActivePairCount();
     }
 
 private:
-    
-    Coverage buildContacts();
-    
-    static bool isFixed(const PhysicsRegistration& r)
+    Coverage BuildContacts();
+
+    static bool IsFixed(const PhysicsRegistration& r)
     {
         return r.bodyPtr->getInverseMass() <= 0;
     }
-    
-    static unsigned detectPair(const PhysicsRegistration& a, const PhysicsRegistration& b, cyclone::CollisionData* d);
-    
-    bool add(EntityId id, cyclone::RigidBody& body, cyclone::CollisionPrimitive& col, ShapeKind kind);
 
-    std::vector<PhysicsRegistration> regs_;
-    std::vector<cyclone::CollisionPlane*> planes_;
-    std::vector<cyclone::Contact> contacts_;
-    cyclone::CollisionData data_;
-    cyclone::ContactResolver resolver_;
+    static unsigned DetectPair(const PhysicsRegistration& a, const PhysicsRegistration& b, cyclone::CollisionData* d);
 
-    SnapshotObserver observer_;
-    CollisionEventGenerator generator_;
-    CollisionEventDispatcher dispatcher_;
-    std::uint64_t stepIndex_ = 0;
-    std::uint64_t integrations_ = 0;
-    bool dispatching_ = false;
-    std::vector<EntityId> pendingUnregister_;
-    Coverage lastCoverage_ = Coverage::Complete;
+    bool Add(EntityId id, cyclone::RigidBody& body, cyclone::CollisionPrimitive& col, ShapeKind kind);
+
+    std::vector<PhysicsRegistration> regs;
+    std::vector<cyclone::CollisionPlane*> planes;
+    std::vector<cyclone::Contact> contacts;
+    cyclone::CollisionData data;
+    cyclone::ContactResolver resolver;
+
+    SnapshotObserver observer;
+    CollisionEventGenerator generator;
+    CollisionEventDispatcher dispatcher;
+    std::uint64_t stepIndex = 0;
+    std::uint64_t integrations = 0;
+    bool dispatching = false;
+    std::vector<EntityId> pendingUnregister;
+    Coverage lastCoverage = Coverage::COMPLETE;
 };

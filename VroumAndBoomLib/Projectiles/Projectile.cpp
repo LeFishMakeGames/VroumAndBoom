@@ -1,15 +1,11 @@
 ﻿#include "Projectile.h"
 
-
-#if __has_include("PhysicsWorld.h")
-#include "PhysicsWorld.h"
-#define SIEGELAB_HAS_PHYSICS_WORLD 1
-#endif
+#include "physic/PhysicWorld.h"
 
 namespace
 {
-    constexpr cyclone::real kGravityY = -9.81;
-    constexpr cyclone::real kMaxLifetimeSeconds = 10.0;
+    constexpr cyclone::real GRAVITY_Y = -9.81;
+    constexpr cyclone::real MAX_LIFETIME_SECONDS = 10.0;
 }
 
 void Projectile::ApplyParameters(float mass, float radius,
@@ -41,7 +37,7 @@ void Projectile::Fire(const ShotSettings& settings)
     body.setVelocity(direction * settings.speed);
     body.setOrientation(1.0, 0.0, 0.0, 0.0);
     body.setRotation(0.0, 0.0, 0.0);
-    body.setAcceleration(0.0, kGravityY, 0.0);
+    body.setAcceleration(0.0, GRAVITY_Y, 0.0);
     body.setCanSleep(true);
     body.setAwake(true);
     body.clearAccumulators();
@@ -54,11 +50,7 @@ void Projectile::Fire(const ShotSettings& settings)
 
 void Projectile::RegisterPhysics(PhysicsWorld& world)
 {
-#ifdef SIEGELAB_HAS_PHYSICS_WORLD
-    world.registerSphere(id, &body, &sphere);
-#else
-    (void)world;
-#endif
+    world.RegisterSphere(id, body, sphere);
 }
 
 void Projectile::Integrate(cyclone::real dt)
@@ -68,9 +60,14 @@ void Projectile::Integrate(cyclone::real dt)
     sphere.calculateInternals();
 }
 
+void Projectile::AdvanceAge(cyclone::real dt)
+{
+    age += dt;
+}
+
 bool Projectile::IsExpired() const
 {
-    return age >= kMaxLifetimeSeconds;
+    return age >= MAX_LIFETIME_SECONDS;
 }
 
 void Projectile::RefreshTransforms()

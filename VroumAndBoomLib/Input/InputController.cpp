@@ -4,7 +4,7 @@
 
 static InputSnapshot snap;
 
-InputSnapshot InputController::capture()
+InputSnapshot InputController::Capture()
 {
     if (snap.view && IsKeyPressed(KEY_C))
     {
@@ -23,20 +23,20 @@ InputSnapshot InputController::capture()
     snap.scroll = GetMouseWheelMove();
 
     const float dt = GetFrameTime();
-    const float turnSpeed = 90.0f;
-    const float power = 15.0f;
+    constexpr float TURN_SPEED = 90.0f;
+    constexpr float POWER = 15.0f;
     
-    if (IsKeyDown(KEY_A)) snap.yaw   -= turnSpeed * dt;
-    if (IsKeyDown(KEY_D)) snap.yaw   += turnSpeed * dt;
+    if (IsKeyDown(KEY_A)) snap.yaw   -= TURN_SPEED * dt;
+    if (IsKeyDown(KEY_D)) snap.yaw   += TURN_SPEED * dt;
 
-    if (IsKeyDown(KEY_W)) snap.pitch += turnSpeed * dt;
-    if (IsKeyDown(KEY_S)) snap.pitch -= turnSpeed * dt;
+    if (IsKeyDown(KEY_W)) snap.pitch += TURN_SPEED * dt;
+    if (IsKeyDown(KEY_S)) snap.pitch -= TURN_SPEED * dt;
 
-    if (IsKeyDown(KEY_E)) snap.speed += power * dt;
-    if (IsKeyDown(KEY_Q)) snap.speed -= power * dt;
+    if (IsKeyDown(KEY_E)) snap.speed += POWER * dt;
+    if (IsKeyDown(KEY_Q)) snap.speed -= POWER * dt;
 
     snap.pitch = std::clamp(snap.pitch, -15.0f, 75.0f);
-    snap.speed = std::clamp(snap.speed, 5.0f, 40.0f);
+    snap.speed = std::clamp(snap.speed, 5.0f, 200.0f);
 
     snap.projectileSlot = 0;
     if (IsKeyPressed(KEY_ONE)) snap.projectileSlot = 1;
@@ -61,7 +61,7 @@ InputSnapshot& Input::Current()
 
 void Input::Update()
 {
-    Current() = Controller().capture();
+    Current() = Controller().Capture();
 }
 
 const InputSnapshot& Input::Get()

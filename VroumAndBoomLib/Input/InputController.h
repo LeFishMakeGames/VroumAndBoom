@@ -5,7 +5,7 @@
 class InputController
 {
 public:
-    InputSnapshot capture();
+    InputSnapshot Capture();
 };
 
 namespace Input

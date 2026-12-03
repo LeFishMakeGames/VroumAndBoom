@@ -2,10 +2,10 @@
 
 void Game::Init()
 {
-    InitWindow( window.getWidth(), window.getHeight(), "raylib [core] example - basic window");
+    InitWindow( window.GetWidth(), window.GetHeight(), "raylib [core] example - basic window");
     SetTargetFPS(60);
     
-    state = new GameState(window.getWidth(), window.getHeight());
+    state = new GameState(window.GetWidth(), window.GetHeight());
     camera_manager.Init();
 }
 
@@ -33,15 +33,15 @@ void Game::Update(float dt)
 
 void Game::Render()
 {
-    while (! state->gslist == Playing)
+    while (! state->gslist == PLAYING)
     {
     state->Render();
     }
     
-    if (state->gslist == Playing)
+    if (state->gslist == PLAYING)
     {
         camera_manager.Render();
-        camera_manager.begin();
+        camera_manager.Begin();
         
         DrawCube({0,0,0}, 2.0f, 2.0f, 2.0f, RED);
         DrawCubeWires({0,0,0}, 2.0f, 2.0f, 2.0f, MAROON);

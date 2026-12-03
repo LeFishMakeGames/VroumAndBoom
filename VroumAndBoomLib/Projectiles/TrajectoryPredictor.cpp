@@ -11,9 +11,9 @@ Projectile& TrajectoryPredictor::SelectGhost(ProjectileKind kind)
 {
     switch (kind)
     {
-    case ProjectileKind::Heavy:
+    case ProjectileKind::HEAVY:
         return heavyGhost;
-    case ProjectileKind::Standard:
+    case ProjectileKind::STANDARD:
     default:
         return standardGhost;
     }
