@@ -19,6 +19,9 @@
     <Filter Include="UI">
       <UniqueIdentifier>{A1B2C3D4-1111-4000-8000-000000000006}</UniqueIdentifier>
     </Filter>
+    <Filter Include="MapManager">
+      <UniqueIdentifier>{8665635a-80dd-4082-979f-6887bcf9e35d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Camera\CameraManager.h">
@@ -104,5 +107,22 @@
     <ClCompile Include="UI\Hud.cpp">
       <Filter>UI</Filter>
     </ClCompile>
+    <ClCompile Include="Game.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="MapManager.cpp">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="CameraManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Game.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="MapManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

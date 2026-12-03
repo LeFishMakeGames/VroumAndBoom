@@ -105,7 +105,15 @@ namespace cyclone {
          * of the contact (i.e. the bodies, and their material properties).
          */
         void setBodyData(RigidBody* one, RigidBody *two,
-                         real friction, real restitution);
+                 real friction, real restitution);
+        
+        real getClosingSpeed() const
+        {
+            return contactVelocity.x < 0 ? -contactVelocity.x : 0;
+        }
+
+    protected:
+        
 
     protected:
 
@@ -216,6 +224,15 @@ namespace cyclone {
          * function has access to these anyway.
          */
         Vector3 calculateFrictionImpulse(Matrix3 *inverseInertiaTensor);
+        
+    };
+    
+    class ContactObserver
+    {
+    public:
+        virtual ~ContactObserver() {}
+        virtual void onContactsPrepared(const Contact* contacts,
+                                        unsigned numContacts) = 0;
     };
 
     /**
@@ -298,6 +315,8 @@ namespace cyclone {
          * the default of0.01.
          */
         real positionEpsilon;
+        
+        ContactObserver* observer = nullptr;
 
     public:
         /**
@@ -390,6 +409,11 @@ namespace cyclone {
          * @param duration The duration of the previous integration step.
          * This is used to compensate for forces applied.
          */
+        void setObserver(ContactObserver* o)
+        {
+            observer = o;
+        }
+        
         void resolveContacts(Contact *contactArray,
             unsigned numContacts,
             real duration);
