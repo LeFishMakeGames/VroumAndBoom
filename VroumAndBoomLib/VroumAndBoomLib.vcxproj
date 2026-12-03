@@ -279,6 +279,69 @@
     <ClCompile Include="Scene\ObjectPool.cpp" />
     <ClCompile Include="Scene\SceneObjects.cpp" />
     <ClCompile Include="UI\Hud.cpp" />
+    <ClInclude Include="CameraManager.h" />
+    <ClInclude Include="Game.h" />
+    <ClInclude Include="GameState\GameState.h" />
+    <ClInclude Include="GameState\MenuTemp.h" />
+    <ClInclude Include="GameState\State\Menu\Menu.h" />
+    <ClInclude Include="GameState\State\Pause\Paused.h" />
+    <ClInclude Include="GameState\State\Play\Playing.h" />
+    <ClInclude Include="MapManager\MapManager.h" />
+    <ClInclude Include="Hud.h" />
+    <ClInclude Include="physic\collision\CollisionEvent.h" />
+    <ClInclude Include="physic\collision\Observer.h" />
+    <ClInclude Include="physic\collision\PhysicTypes.h" />
+    <ClInclude Include="physic\PhysicWorld.h" />
+    <ClInclude Include="Window.h" />
+    <ClInclude Include="physic\GPhysic.h" />
+    <ClInclude Include="physic\register\Register.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="CameraManager.cpp" />
+    <ClCompile Include="Game.cpp" />
+    <ClCompile Include="GameState\GameState.cpp" />
+    <ClCompile Include="GameState\State\Menu\Menu.cpp" />
+    <ClCompile Include="GameState\State\Pause\Paused.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>DEBUG;PLATFORM_DESKTOP;GRAPHICS_API_OPENGL_33;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_WARNINGS;</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>.;..\Cyclone_Library;..\build\external\raylib-master\src;</AdditionalIncludeDirectories>
+      <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
+      <Optimization>Disabled</Optimization>
+      <AdditionalOptions>/Zc:__cplusplus </AdditionalOptions>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ExternalWarningLevel>Level3</ExternalWarningLevel>
+    </ClCompile>
+    <ClCompile Include="GameState\State\Play\Playing.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>DEBUG;PLATFORM_DESKTOP;GRAPHICS_API_OPENGL_33;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_WARNINGS;</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>.;..\Cyclone_Library;..\build\external\raylib-master\src;</AdditionalIncludeDirectories>
+      <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
+      <Optimization>Disabled</Optimization>
+      <AdditionalOptions>/Zc:__cplusplus </AdditionalOptions>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ExternalWarningLevel>Level3</ExternalWarningLevel>
+    </ClCompile>
+    <ClCompile Include="MapManager\MapManager.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>DEBUG;PLATFORM_DESKTOP;GRAPHICS_API_OPENGL_33;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_WARNINGS;</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>.;..\Cyclone_Library;..\build\external\raylib-master\src;</AdditionalIncludeDirectories>
+      <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
+      <Optimization>Disabled</Optimization>
+      <AdditionalOptions>/Zc:__cplusplus </AdditionalOptions>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ExternalWarningLevel>Level3</ExternalWarningLevel>
+    </ClCompile>
+    <ClCompile Include="Hud.cpp" />
+    <ClCompile Include="physic\collision\CollisionEvent.cpp" />
+    <ClCompile Include="physic\collision\Observer.cpp" />
+    <ClCompile Include="physic\collision\PhysicTypes.cpp" />
+    <ClCompile Include="physic\PhysicWorld.cpp" />
+    <ClCompile Include="Window.cpp" />
+    <ClCompile Include="physic\GPhysic.cpp" />
+    <ClCompile Include="physic\register\Register.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Cyclone_Library\Cyclone_Library.vcxproj">

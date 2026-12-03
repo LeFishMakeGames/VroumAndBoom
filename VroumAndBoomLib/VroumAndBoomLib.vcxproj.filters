@@ -22,6 +22,9 @@
     <Filter Include="MapManager">
       <UniqueIdentifier>{8665635a-80dd-4082-979f-6887bcf9e35d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="MapManager">
+      <UniqueIdentifier>{8665635a-80dd-4082-979f-6887bcf9e35d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Camera\CameraManager.h">
@@ -113,6 +116,26 @@
     <ClCompile Include="MapManager.cpp">
       <Filter>Header Files</Filter>
     </ClCompile>
+    <ClCompile Include="CameraManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Game.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="MapManager.cpp">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="CameraManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Game.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="MapManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CameraManager.h">
